@@ -1,0 +1,209 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  password      String
+  name          String?
+  role          String    @default("CUSTOMER")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  orders        Order[]
+  addresses     Address[]
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  parentId    String?
+  parent      Category? @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryHierarchy")
+  products    Product[]
+  featured    Boolean   @default(false)
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id              String    @id @default(cuid())
+  name            String
+  slug            String    @unique
+  description     String?
+  shortDescription String?
+  price           Float?
+  compareAtPrice  Float?
+  weight          String?
+  volume          String?
+  origin          String?
+  ingredients     String?
+  sku             String?   @unique
+  barcode         String?
+  isActive        Boolean   @default(true)
+  isFeatured      Boolean   @default(false)
+  showWithoutPrice Boolean  @default(false)
+  categoryId      String
+  category        Category  @relation(fields: [categoryId], references: [id])
+  brandId         String?
+  brand           Brand?    @relation(fields: [brandId], references: [id])
+  images          ProductImage[]
+  basketItems     BasketItem[]
+  orderItems      OrderItem[]
+  reviews         Review[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  url       String
+  alt       String?
+  position  Int      @default(0)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Brand {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  logo        String?
+  website     String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Basket {
+  id              String    @id @default(cuid())
+  name            String
+  slug            String    @unique
+  description     String?
+  shortDescription String?
+  type            String
+  price           Float
+  compareAtPrice  Float?
+  image           String?
+  isActive        Boolean   @default(true)
+  isFeatured      Boolean   @default(false)
+  compositionNote String?
+  items           BasketItem[]
+  orderItems      OrderItem[]
+  reviews         Review[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model BasketItem {
+  id        String  @id @default(cuid())
+  quantity  Int     @default(1)
+  notes     String?
+  basketId  String
+  basket    Basket  @relation(fields: [basketId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id              String  @id @default(cuid())
+  orderNumber     String  @unique
+  status          String  @default("PENDING")
+  subtotal        Float
+  shippingCost    Float   @default(0)
+  discount        Float   @default(0)
+  total           Float
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  customerCpf     String?
+  shippingAddress String
+  shippingCity    String
+  shippingState   String
+  shippingZip     String
+  shippingNotes   String?
+  paymentMethod   String?
+  paymentStatus   String  @default("PENDING")
+  whatsappSent    Boolean @default(false)
+  userId          String?
+  user            User?   @relation(fields: [userId], references: [id])
+  items           OrderItem[]
+  statusHistory   OrderStatusHistory[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  quantity  Int
+  price     Float
+  name      String
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id])
+  basketId  String?
+  basket    Basket?  @relation(fields: [basketId], references: [id])
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model OrderStatusHistory {
+  id        String   @id @default(cuid())
+  status    String
+  notes     String?
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Address {
+  id        String   @id @default(cuid())
+  name      String
+  street    String
+  number    String
+  complement String?
+  neighborhood String
+  city      String
+  state     String
+  zipCode   String
+  isDefault Boolean  @default(false)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Setting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  description String?
+  type        String   @default("STRING")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  rating    Int
+  comment   String?
+  name      String
+  email     String
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id])
+  basketId  String?
+  basket    Basket?  @relation(fields: [basketId], references: [id])
+  isApproved Boolean @default(false)
+  createdAt DateTime @default(now())
+}
