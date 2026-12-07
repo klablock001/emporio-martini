@@ -7,21 +7,31 @@ import { cn } from "@/lib/utils";
 
 interface HeroProps {
   backgroundImage?: string;
+  mobileBackgroundImage?: string;
 }
 
-export function Hero({ backgroundImage = "/images/hero-basket.jpg" }: HeroProps) {
+export function Hero({ backgroundImage = "/images/hero/hero.png", mobileBackgroundImage = "/images/hero/mobile.png" }: HeroProps) {
   return (
     <section
       className="relative min-h-[70vh] lg:min-h-[85vh] flex items-center"
       aria-labelledby="hero-title"
     >
       <div
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 hidden lg:block"
         style={{
           backgroundImage: `linear-gradient(rgba(41,40,33,0.4), rgba(41,40,33,0.6)), url('${backgroundImage}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundAttachment: "fixed",
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 z-0 lg:hidden"
+        style={{
+          backgroundImage: `linear-gradient(rgba(41,40,33,0.4), rgba(41,40,33,0.6)), url('${mobileBackgroundImage}')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
         }}
         aria-hidden="true"
       />

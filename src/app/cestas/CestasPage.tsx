@@ -95,7 +95,7 @@ export function CestasPage() {
       <section className="relative py-16 sm:py-24 lg:py-32 overflow-hidden" aria-labelledby="cestas-title">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/hero/cestas-hero.jpg"
+            src="/images/baskets/cestas.png"
             alt=""
             fill
             priority

@@ -11,37 +11,37 @@ const categories = [
   {
     name: "Cestas Especiais",
     description: "Experiências gastronômicas montadas artesanalmente para presentear e compartilhar momentos especiais.",
-    image: "/images/categories/cestas.jpg",
+    image: "/images/categories/categoria-cestas.png",
     href: "/cestas",
   },
   {
     name: "Vinhos Selecionados",
     description: "Tintos, brancos, rosés e espumantes de pequenas vinícolas e produtores renomados.",
-    image: "/images/categories/vinhos.jpg",
+    image: "/images/categories/categoria-vinhos.png",
     href: "/vinhos",
   },
   {
     name: "Massas Artesanais",
     description: "Fettuccine, pappardelle, tagliatelle e massas especiais de produção artesanal italiana.",
-    image: "/images/categories/massas.jpg",
+    image: "/images/categories/categoria-massas.png",
     href: "/massas",
   },
   {
     name: "Geleias e Conservas",
     description: "Geleias de frutas vermelhas, damasco, figo, chutneys, antepastos e conservas especiais.",
-    image: "/images/categories/geleias.jpg",
+    image: "/images/categories/categoria-geleias.png",
     href: "/geleias",
   },
   {
     name: "Azeites e Condimentos",
     description: "Azeites extravirgens, aceto balsâmico, mostardas especiais, molhos e temperos selecionados.",
-    image: "/images/categories/azeites.jpg",
+    image: "/images/categories/categoria-azeites.png",
     href: "/azeites",
   },
   {
     name: "Petiscos e Acompanhamentos",
     description: "Grissinis, crackers, castanhas, frutas secas, chocolates e biscoitos finos.",
-    image: "/images/categories/petiscos.jpg",
+    image: "/images/categories/categoria-petiscos.png",
     href: "/petiscos",
   },
 ];
@@ -76,7 +76,7 @@ const sampleEmporioProducts = [
 export default function Home() {
   return (
     <>
-      <Hero backgroundImage="/images/hero/basket-hero.jpg" />
+      <Hero backgroundImage="/images/hero/hero.png" mobileBackgroundImage="/images/hero/mobile.png" />
 
       <section className="section-py bg-white" aria-labelledby="features-title">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

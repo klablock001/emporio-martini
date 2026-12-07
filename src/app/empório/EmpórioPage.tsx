@@ -78,7 +78,7 @@ export function EmpórioPage() {
       <section className="relative py-16 sm:py-24 lg:py-32 overflow-hidden" aria-labelledby="empório-title">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/hero/emporio-hero.jpg"
+            src="/images/baskets/cestas.png"
             alt=""
             fill
             priority
